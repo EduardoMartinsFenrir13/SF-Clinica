@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SF Clínica - Saúde · Estética · Bem-Estar</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream: '#F8F6F2',
+          beige: '#D9CBB8',
+          sage: '#AEB8A3',
+          sagedark: '#7C8A73',
+          ink: '#3B3B3B',
+          gold: '#B08D57'
+        },
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'serif'],
+          body: ['Montserrat', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Montserrat', sans-serif; }
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #D9CBB8; border-radius: 10px; }
+</style>
+</head>
+<body class="bg-cream text-ink h-screen flex overflow-hidden">
+
+<!-- SIDEBAR (Desktop) -->
+<aside class="w-64 bg-ink text-stone-300 flex flex-col justify-between hidden md:flex border-r border-stone-800">
+    <div>
+        <div class="p-6 flex items-center gap-3 border-b border-stone-700/60">
+            <div id="logo-slot-sidebar"></div>
+            <div>
+                <h1 class="font-display font-semibold text-white text-xl tracking-wide leading-none">SF Clínica</h1>
+                <p class="text-[10px] tracking-[0.2em] text-stone-400 uppercase mt-1">Saúde · Estética · Bem-Estar</p>
+            </div>
+        </div>
+        <nav class="p-4 space-y-1.5">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="layout-dashboard" class="w-5 h-5"></i> Dashboard
+            </button>
+            <button onclick="switchTab('clients')" id="nav-clients" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="users" class="w-5 h-5"></i> Clientes
+            </button>
+            <button onclick="switchTab('agenda')" id="nav-agenda" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i> Agenda
+            </button>
+            <button onclick="switchTab('packages')" id="nav-packages" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="package" class="w-5 h-5"></i> Pacotes
+            </button>
+            <button onclick="switchTab('appointments')" id="nav-appointments" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i> Financeiro
+            </button>
+        </nav>
+    </div>
+    <div class="p-4 border-t border-stone-700/60 text-[11px] text-stone-500 flex items-center justify-between">
+        <span>SF Clínica · v2.0</span>
+        <span class="w-2 h-2 rounded-full bg-sage animate-pulse"></span>
+    </div>
+</aside>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+
+    <header class="bg-white border-b border-stone-200 h-16 flex items-center justify-between px-4 md:px-8 z-10 shrink-0">
+        <div class="flex items-center gap-2.5 md:hidden">
+            <div id="logo-slot-mobile"></div>
+            <span class="font-display font-semibold text-ink text-lg">SF Clínica</span>
+        </div>
+        <div class="hidden md:block">
+            <h2 id="page-title" class="font-display text-2xl font-semibold text-ink">Dashboard Executivo</h2>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-[11px] bg-sage/15 text-sagedark border border-sage/30 px-3 py-1.5 rounded-full font-medium hidden sm:inline-block">Sistema Sincronizado (Local)</span>
+            <div class="w-9 h-9 bg-ink text-cream rounded-full flex items-center justify-center font-display font-semibold text-base">C</div>
+        </div>
+    </header>
+
+    <div class="md:hidden bg-ink text-white flex justify-around p-1.5 border-t border-stone-800 shrink-0">
+        <button onclick="switchTab('dashboard')" class="mob-btn flex flex-col items-center p-1.5 text-[10px]" id="mob-dashboard">
+            <i data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i><span>Dash</span>
+        </button>
+        <button onclick="switchTab('clients')" class="mob-btn flex flex-col items-center p-1.5 text-[10px]" id="mob-clients">
+            <i data-lucide="users" class="w-[18px] h-[18px]"></i><span>Clientes</span>
+        </button>
+        <button onclick="switchTab('agenda')" class="mob-btn flex flex-col items-center p-1.5 text-[10px]" id="mob-agenda">
+            <i data-lucide="calendar-days" class="w-[18px] h-[18px]"></i><span>Agenda</span>
+        </button>
+        <button onclick="switchTab('packages')" class="mob-btn flex flex-col items-center p-1.5 text-[10px]" id="mob-packages">
+            <i data-lucide="package" class="w-[18px] h-[18px]"></i><span>Pacotes</span>
+        </button>
+        <button onclick="switchTab('appointments')" class="mob-btn flex flex-col items-center p-1.5 text-[10px]" id="mob-appointments">
+            <i data-lucide="clipboard-list" class="w-[18px] h-[18px]"></i><span>Financ.</span>
+        </button>
+    </div>
+
+    <main class="flex-1 overflow-y-auto p-4 md:p-8">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="view-dashboard" class="space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 mb-2">
+                        <span class="text-xs font-medium uppercase tracking-wide">Hoje</span>
+                        <div class="p-1.5 bg-sage/15 text-sagedark rounded-lg"><i data-lucide="sun" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 id="kpi-day" class="font-display text-2xl font-bold text-ink">R$ 0,00</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 mb-2">
+                        <span class="text-xs font-medium uppercase tracking-wide">Semana</span>
+                        <div class="p-1.5 bg-gold/15 text-gold rounded-lg"><i data-lucide="calendar-range" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 id="kpi-week" class="font-display text-2xl font-bold text-ink">R$ 0,00</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 mb-2">
+                        <span class="text-xs font-medium uppercase tracking-wide">Mês</span>
+                        <div class="p-1.5 bg-beige/40 text-[#8a6d4a] rounded-lg"><i data-lucide="trending-up" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 id="kpi-month" class="font-display text-2xl font-bold text-ink">R$ 0,00</h3>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 mb-2">
+                        <span class="text-xs font-medium uppercase tracking-wide">Ano</span>
+                        <div class="p-1.5 bg-ink/10 text-ink rounded-lg"><i data-lucide="award" class="w-4 h-4"></i></div>
+                    </div>
+                    <h3 id="kpi-year" class="font-display text-2xl font-bold text-ink">R$ 0,00</h3>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm lg:col-span-2 flex flex-col">
+                    <h3 class="font-display text-lg font-semibold text-ink mb-4">Evolução de Faturamento (últimos 3 meses)</h3>
+                    <div class="flex-1 relative min-h-[280px]"><canvas id="revenueChart"></canvas></div>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm flex flex-col">
+                    <h3 class="font-display text-lg font-semibold text-ink mb-4">Atendimentos por Categoria</h3>
+                    <div class="flex-1 relative min-h-[280px] flex items-center justify-center"><canvas id="servicesChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: CLIENTES -->
+        <section id="view-clients" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                <div>
+                    <h3 class="font-display text-xl font-semibold text-ink">Gerenciamento de Clientes</h3>
+                    <p class="text-sm text-stone-500">Cadastre e gerencie os pacientes da clínica.</p>
+                </div>
+                <button onclick="openClientModal()" class="w-full sm:w-auto bg-sagedark hover:bg-sage text-white font-medium px-5 py-2.5 rounded-xl shadow-md shadow-sage/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i> Novo Cliente
+                </button>
+            </div>
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                <input type="text" id="client-search" oninput="clientSearchQuery=this.value; renderClients();" placeholder="Buscar por nome ou telefone..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm">
+            </div>
+            <div class="bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-100 text-xs font-semibold text-stone-500 uppercase">
+                                <th class="p-4">Nome</th><th class="p-4">Telefone</th><th class="p-4">Pacotes</th><th class="p-4 text-right">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-table-body" class="divide-y divide-stone-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: AGENDA -->
+        <section id="view-agenda" class="hidden space-y-4">
+            <div id="agenda-category-pills"></div>
+            <div class="bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden">
+                <div class="flex items-center justify-between px-5 pt-5">
+                    <button onclick="changeAgendaWeek(-1)" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                    <h3 id="agenda-month-label" class="font-display text-lg font-semibold text-ink"></h3>
+                    <button onclick="changeAgendaWeek(1)" class="p-2 rounded-lg hover:bg-stone-100 text-stone-500"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                </div>
+                <div id="agenda-day-strip" class="grid grid-cols-7 gap-1 px-3 py-4"></div>
+                <div class="relative border-t border-stone-100">
+                    <button onclick="goToToday()" class="absolute left-3 top-3 z-20 bg-white border border-stone-200 shadow-sm text-xs font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5 text-stone-700 hover:bg-stone-50">
+                        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i> Hoje
+                    </button>
+                    <p class="absolute right-3 top-3.5 z-20 text-[11px] text-stone-400">Toque em um horário livre para agendar</p>
+                    <div id="agenda-timeline-scroll" class="overflow-y-auto" style="max-height: 58vh;">
+                        <div id="agenda-timeline" class="relative ml-14 mr-3 my-3"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="agenda-legend" class="flex flex-wrap gap-3 text-xs text-stone-600"></div>
+        </section>
+
+        <!-- TAB 4: PACOTES -->
+        <section id="view-packages" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                <div>
+                    <h3 class="font-display text-xl font-semibold text-ink">Pacotes de Sessões</h3>
+                    <p class="text-sm text-stone-500">Ex.: pacote de 5 sessões por R$ 1.000 — acompanhe o consumo de cada cliente.</p>
+                </div>
+                <button onclick="openPackageModal()" class="w-full sm:w-auto bg-sagedark hover:bg-sage text-white font-medium px-5 py-2.5 rounded-xl shadow-md shadow-sage/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="package-plus" class="w-4 h-4"></i> Novo Pacote
+                </button>
+            </div>
+            <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- TAB 5: FINANCEIRO -->
+        <section id="view-appointments" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-5 rounded-2xl border border-stone-100 shadow-sm">
+                <div>
+                    <h3 class="font-display text-xl font-semibold text-ink">Financeiro & Agendamentos</h3>
+                    <p class="text-sm text-stone-500">Controle de horários, cobrança e confirmação de pagamento.</p>
+                </div>
+                <button onclick="openAppointmentModal()" class="w-full sm:w-auto bg-sagedark hover:bg-sage text-white font-medium px-5 py-2.5 rounded-xl shadow-md shadow-sage/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i> Novo Agendamento
+                </button>
+            </div>
+            <div id="finance-category-pills"></div>
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+                <input type="text" id="appointment-search" oninput="appointmentSearchQuery=this.value; renderAppointments();" placeholder="Buscar por cliente, serviço ou status..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-stone-200 bg-white focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm">
+            </div>
+            <div class="bg-white rounded-2xl border border-stone-100 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-100 text-xs font-semibold text-stone-500 uppercase">
+                                <th class="p-4">Cliente</th><th class="p-4">Serviço</th><th class="p-4">Data / Horário</th><th class="p-4">Cobrança</th><th class="p-4">Valor</th><th class="p-4">Sinal</th><th class="p-4">Pagamento</th><th class="p-4">Status</th><th class="p-4 text-right">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-table-body" class="divide-y divide-stone-100 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL CLIENTE -->
+<div id="client-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-100">
+        <h3 id="client-modal-title" class="font-display text-xl font-semibold text-ink mb-4">Adicionar Novo Cliente</h3>
+        <form id="client-form" onsubmit="saveClient(event)" class="space-y-4">
+            <input type="hidden" id="client-id">
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Nome Completo</label>
+                <input type="text" id="client-name" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Telefone</label>
+                <input type="text" id="client-phone" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" onclick="closeModal('client-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">Cancelar</button>
+                <button type="submit" class="px-5 py-2 bg-sagedark hover:bg-sage text-white rounded-xl text-sm font-medium shadow-md shadow-sage/20">Salvar Cliente</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL PACOTE -->
+<div id="package-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-100 max-h-[90vh] overflow-y-auto">
+        <h3 id="package-modal-title" class="font-display text-xl font-semibold text-ink mb-4">Novo Pacote de Sessões</h3>
+        <form id="package-form" onsubmit="savePackage(event)" class="space-y-4">
+            <input type="hidden" id="package-id">
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Cliente</label>
+                <select id="package-client" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Categoria</label>
+                <select id="package-category" required onchange="fillPackageServiceOptions()" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Serviço</label>
+                <select id="package-service" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Nº de Sessões</label>
+                    <input type="number" min="1" id="package-sessions" required placeholder="5" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Valor Total (R$)</label>
+                    <input type="number" step="0.01" min="0" id="package-value" required placeholder="1000.00" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+            </div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Data da Compra</label>
+                <input type="date" id="package-date" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+            <label class="flex items-center gap-2.5 bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 cursor-pointer">
+                <input type="checkbox" id="package-paid" class="w-4 h-4 accent-sagedark">
+                <span class="text-sm font-medium text-stone-700">Pagamento do pacote confirmado</span>
+            </label>
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" onclick="closeModal('package-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">Cancelar</button>
+                <button type="submit" class="px-5 py-2 bg-sagedark hover:bg-sage text-white rounded-xl text-sm font-medium shadow-md shadow-sage/20">Salvar Pacote</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL AGENDAMENTO -->
+<div id="appointment-modal" class="fixed inset-0 bg-ink/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-100 max-h-[90vh] overflow-y-auto">
+        <h3 id="appointment-modal-title" class="font-display text-xl font-semibold text-ink mb-4">Novo Agendamento</h3>
+        <form id="appointment-form" onsubmit="saveAppointment(event)" class="space-y-4">
+            <input type="hidden" id="appointment-id">
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Cliente</label>
+                <select id="appointment-client" required onchange="refreshPackageOptions()" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Categoria</label>
+                    <select id="appointment-category" required onchange="fillAppointmentServiceOptions(); refreshPackageOptions();" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Serviço</label>
+                    <select id="appointment-service" required onchange="autoSetDuration()" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Data</label>
+                    <input type="date" id="appointment-date" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+                <div><label class="block text-xs font-semibold text-stone-600 mb-1">Horário</label>
+                    <input type="time" id="appointment-time" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm"></div>
+            </div>
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Duração</label>
+                <select id="appointment-duration" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white">
+                    <option value="15">15 minutos</option><option value="30" selected>30 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option>
+                </select></div>
+
+            <div class="border border-stone-200 rounded-xl p-4 space-y-3 bg-stone-50/60">
+                <label class="block text-xs font-semibold text-stone-600">Tipo de Cobrança</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="flex items-center justify-center gap-2 border rounded-xl py-2.5 cursor-pointer text-sm font-medium billing-option" data-value="avulsa">
+                        <input type="radio" name="billing-type" value="avulsa" checked onchange="onBillingTypeChange()" class="accent-sagedark"> Aula Avulsa
+                    </label>
+                    <label class="flex items-center justify-center gap-2 border rounded-xl py-2.5 cursor-pointer text-sm font-medium billing-option" data-value="pacote">
+                        <input type="radio" name="billing-type" value="pacote" onchange="onBillingTypeChange()" class="accent-sagedark"> Pacote
+                    </label>
+                </div>
+
+                <div id="avulsa-value-wrap">
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Valor da Sessão (R$)</label>
+                    <input type="number" step="0.01" min="0" id="appointment-value" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm" placeholder="0.00">
+                </div>
+
+                <div id="package-select-wrap" class="hidden">
+                    <label class="block text-xs font-semibold text-stone-600 mb-1">Pacote do Cliente</label>
+                    <select id="appointment-package" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white"></select>
+                    <p id="package-remaining-hint" class="text-xs text-stone-500 mt-1.5"></p>
+                </div>
+            </div>
+
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Valor de Reserva / Sinal (R$)</label>
+                <input type="number" step="0.01" min="0" id="appointment-reserve" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm" placeholder="Opcional — valor pago para reservar o horário"></div>
+
+            <div><label class="block text-xs font-semibold text-stone-600 mb-1">Status</label>
+                <select id="appointment-status" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage text-sm bg-white">
+                    <option value="Agendado">Agendado</option><option value="Realizado">Realizado</option><option value="Cancelado">Cancelado</option>
+                </select></div>
+
+            <label class="flex items-center gap-2.5 bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 cursor-pointer">
+                <input type="checkbox" id="appointment-paid" class="w-4 h-4 accent-sagedark">
+                <span class="text-sm font-medium text-stone-700">Pagamento confirmado</span>
+            </label>
+
+            <div class="flex justify-end gap-3 pt-4">
+                <button type="button" onclick="closeModal('appointment-modal')" class="px-4 py-2 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-100">Cancelar</button>
+                <button type="submit" class="px-5 py-2 bg-sagedark hover:bg-sage text-white rounded-xl text-sm font-medium shadow-md shadow-sage/20">Salvar Agendamento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// ==================== PERSISTÊNCIA ====================
+const DB = {
+    getClients: () => JSON.parse(localStorage.getItem('sf_clients')) || [],
+    saveClients: (d) => localStorage.setItem('sf_clients', JSON.stringify(d)),
+    getAppointments: () => JSON.parse(localStorage.getItem('sf_appointments')) || [],
+    saveAppointments: (d) => localStorage.setItem('sf_appointments', JSON.stringify(d)),
+    getPackages: () => JSON.parse(localStorage.getItem('sf_packages')) || [],
+    savePackages: (d) => localStorage.setItem('sf_packages', JSON.stringify(d))
+};
+
+// ==================== CONFIG DE MARCA / CATEGORIAS ====================
+const CATEGORY_CONFIG = {
+    'Fisioterapia': { icon: 'activity',  color: '#8FA283' },
+    'Estética':     { icon: 'sparkles',  color: '#B08D57' },
+    'Pilates':      { icon: 'flower-2',  color: '#A98467' },
+    'Bem-Estar':    { icon: 'leaf',      color: '#6E7B70' }
+};
+const SERVICE_CATALOG = {
+    'Fisioterapia': ['Fisioterapia Ortopédica', 'Fisioterapia Esportiva'],
+    'Estética':     ['Drenagem Linfática', 'Depilação', 'Limpeza de Pele'],
+    'Pilates':      ['Pilates Solo', 'Pilates Aparelho'],
+    'Bem-Estar':    ['Massagem Relaxante', 'Terapia Holística']
+};
+const DEFAULT_DURATION = { 'Fisioterapia Ortopédica': 60, 'Fisioterapia Esportiva': 60, 'Drenagem Linfática': 60, 'Depilação': 30, 'Limpeza de Pele': 45, 'Pilates Solo': 50, 'Pilates Aparelho': 50, 'Massagem Relaxante': 60, 'Terapia Holística': 60 };
+const AGENDA_START_HOUR = 7, AGENDA_END_HOUR = 21, AGENDA_ROW_HEIGHT = 60;
+
+let clientSearchQuery = '', appointmentSearchQuery = '';
+let agendaSelectedDate = new Date();
+let agendaCategoryFilter = 'Todas', financeCategoryFilter = 'Todas';
+
+// ==================== LOGO SVG ====================
+function logoSVG(size) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="48" r="36" fill="none" stroke="#B08D57" stroke-width="1.6" stroke-dasharray="205 30" stroke-linecap="round" transform="rotate(-8 50 48)"/>
+        <circle cx="83" cy="30" r="2.4" fill="#B08D57"/>
+        <text x="34" y="62" font-family="'Cormorant Garamond', serif" font-size="42" font-weight="600" fill="#AEB8A3">S</text>
+        <text x="50" y="70" font-family="'Cormorant Garamond', serif" font-size="42" font-weight="600" fill="#7C8A73">F</text>
+    </svg>`;
+}
+
+// ==================== HELPERS ====================
+function escapeHtml(str) { return String(str ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function formatBRL(v) { return Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
+function getClient(id) { return DB.getClients().find(c => String(c.id) === String(id)); }
+function getClientName(id) { const c = getClient(id); return c ? c.name : 'Cliente removido'; }
+function dateToStr(d) { const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0'); return `${y}-${m}-${day}`; }
+function addMinutesToTime(t, mins) { const [h,m]=t.split(':').map(Number); const total=h*60+m+Number(mins); return `${String(Math.floor((total%1440)/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`; }
+function agendaSelectedDateStr() { return dateToStr(agendaSelectedDate); }
+function startOfWeekStr(d) { const s = new Date(d); s.setDate(s.getDate() - s.getDay()); return dateToStr(s); }
+function endOfWeekStr(d) { const s = new Date(d); s.setDate(s.getDate() - s.getDay() + 6); return dateToStr(s); }
+function categoryColor(cat) { return (CATEGORY_CONFIG[cat] || {}).color || '#8A8A8A'; }
+function hexToRgba(hex, alpha) { const h = hex.replace('#',''); const r=parseInt(h.substring(0,2),16), g=parseInt(h.substring(2,4),16), b=parseInt(h.substring(4,6),16); return `rgba(${r},${g},${b},${alpha})`; }
+
+function getPackageUsedSessions(pkgId) {
+    return DB.getAppointments().filter(a => a.billingType === 'pacote' && String(a.packageId) === String(pkgId) && a.status !== 'Cancelado').length;
+}
+function getPackageRemaining(pkg) { return Math.max(0, Number(pkg.totalSessions) - getPackageUsedSessions(pkg.id)); }
+function getClientActivePackages(clientId, category) {
+    return DB.getPackages().filter(p => String(p.clientId) === String(clientId) && (!category || p.category === category) && getPackageRemaining(p) > 0);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('flex'); document.getElementById(id).classList.add('hidden'); }
+function openModalEl(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).classList.add('flex'); }
+
+function fillCategorySelect(selectId) {
+    const sel = document.getElementById(selectId);
+    sel.innerHTML = Object.keys(CATEGORY_CONFIG).map(c => `<option value="${c}">${c}</option>`).join('');
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('logo-slot-sidebar').innerHTML = logoSVG(42);
+    document.getElementById('logo-slot-mobile').innerHTML = logoSVG(34);
+    injectNavStyles();
+    lucide.createIcons();
+    renderClients();
+    renderAppointments();
+    renderPackages();
+    initCharts();
+    updateDashboard();
+    renderAgendaLegend();
+    renderCategoryPills('agenda-category-pills', 'agendaCategoryFilter', 'onAgendaCategoryChange');
+    renderCategoryPills('finance-category-pills', 'financeCategoryFilter', 'onFinanceCategoryChange');
+    renderAgenda();
+    switchTab('dashboard');
+});
+
+function injectNavStyles() {
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .nav-btn { color: #a8a29e; }
+        .nav-btn.active { background: #AEB8A3; color: #fff; box-shadow: 0 4px 14px rgba(174,184,163,0.25); }
+        .nav-btn:not(.active):hover { background: rgba(255,255,255,0.06); color: #fff; }
+        .mob-btn { color: #a8a29e; }
+        .mob-btn.active { color: #C9BDA0; }
+        .billing-option { border-color: #e7e5e4; color: #57534e; }
+        .billing-option.active { border-color: #AEB8A3; background: rgba(174,184,163,0.12); color: #3B3B3B; }
+    `;
+    document.head.appendChild(style);
+}
+
+// ==================== NAVEGAÇÃO ====================
+function switchTab(tab) {
+    ['dashboard','clients','agenda','packages','appointments'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const nav = document.getElementById(`nav-${t}`), mob = document.getElementById(`mob-${t}`);
+        if (nav) nav.classList.remove('active');
+        if (mob) mob.classList.remove('active');
+    });
+    document.getElementById(`view-${tab}`).classList.remove('hidden');
+    document.getElementById(`nav-${tab}`)?.classList.add('active');
+    document.getElementById(`mob-${tab}`)?.classList.add('active');
+
+    const titles = { dashboard:'Dashboard Executivo', clients:'Gerenciamento de Clientes', agenda:'Agenda', packages:'Pacotes de Sessões', appointments:'Financeiro & Agendamentos' };
+    document.getElementById('page-title').innerText = titles[tab];
+
+    if (tab === 'dashboard') updateDashboard();
+    if (tab === 'agenda') { lucide.createIcons(); renderAgenda(); }
+    if (tab === 'packages') renderPackages();
+}
+
+// ==================== PILLS DE CATEGORIA ====================
+function renderCategoryPills(containerId, stateVarName, onChangeFnName) {
+    const activeVal = window[stateVarName];
+    const container = document.getElementById(containerId);
+    const segs = Object.entries(CATEGORY_CONFIG).map(([name, cfg]) => {
+        const isActive = activeVal === name;
+        return `<button onclick="${onChangeFnName}('${name}')" class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1.5 px-3 py-2.5 text-xs sm:text-sm font-medium transition-all ${isActive ? 'bg-white text-ink shadow-sm' : 'text-white/90 hover:bg-white/10'} rounded-xl">
+            <i data-lucide="${cfg.icon}" class="w-4 h-4"></i> ${name}
+        </button>`;
+    }).join('');
+    container.innerHTML = `
+        <div class="bg-sage rounded-2xl p-1.5 flex flex-wrap sm:flex-nowrap gap-1 shadow-sm">
+            <button onclick="${onChangeFnName}('Todas')" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs sm:text-sm font-medium transition-all ${activeVal === 'Todas' ? 'bg-white text-ink shadow-sm' : 'text-white/90 hover:bg-white/10'} rounded-xl">
+                <i data-lucide="grid" class="w-4 h-4"></i> Todas
+            </button>
+            ${segs}
+        </div>`;
+    lucide.createIcons();
+}
+function onAgendaCategoryChange(cat) { agendaCategoryFilter = cat; renderCategoryPills('agenda-category-pills','agendaCategoryFilter','onAgendaCategoryChange'); renderAgendaTimeline(); }
+function onFinanceCategoryChange(cat) { financeCategoryFilter = cat; renderCategoryPills('finance-category-pills','financeCategoryFilter','onFinanceCategoryChange'); renderAppointments(); }
+
+function renderAgendaLegend() {
+    const legend = document.getElementById('agenda-legend');
+    legend.innerHTML = Object.entries(CATEGORY_CONFIG).map(([name, cfg]) =>
+        `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${cfg.color}"></span> ${name}</span>`
+    ).join('') + `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-stone-400"></span> Cancelado</span>`;
+}
+
+// ==================== CLIENTES CRUD ====================
+function openClientModal(id = null) {
+    document.getElementById('client-id').value = '';
+    document.getElementById('client-form').reset();
+    document.getElementById('client-modal-title').innerText = 'Adicionar Novo Cliente';
+    if (id) {
+        const c = getClient(id);
+        if (c) {
+            document.getElementById('client-id').value = c.id;
+            document.getElementById('client-name').value = c.name;
+            document.getElementById('client-phone').value = c.phone;
+            document.getElementById('client-modal-title').innerText = 'Editar Cliente';
+        }
+    }
+    openModalEl('client-modal');
+}
+
+function saveClient(e) {
+    e.preventDefault();
+    const id = document.getElementById('client-id').value;
+    const name = document.getElementById('client-name').value.trim();
+    const phone = document.getElementById('client-phone').value.trim();
+    let clients = DB.getClients();
+    if (id) clients = clients.map(c => c.id == id ? { id: c.id, name, phone } : c);
+    else clients.push({ id: Date.now(), name, phone });
+    DB.saveClients(clients);
+    closeModal('client-modal');
+    renderClients(); renderAppointments(); renderAgenda(); renderPackages();
+}
+
+function deleteClient(id) {
+    const relatedApps = DB.getAppointments().filter(a => String(a.clientId) === String(id)).length;
+    const relatedPkgs = DB.getPackages().filter(p => String(p.clientId) === String(id)).length;
+    const msg = (relatedApps + relatedPkgs) > 0
+        ? `Este cliente possui ${relatedApps} agendamento(s) e ${relatedPkgs} pacote(s) vinculados. Eles serão mantidos com o rótulo "Cliente removido". Deseja continuar?`
+        : 'Deseja realmente excluir este cliente?';
+    if (confirm(msg)) {
+        DB.saveClients(DB.getClients().filter(c => c.id != id));
+        renderClients(); renderAppointments(); renderAgenda(); renderPackages();
+    }
+}
+
+function renderClients() {
+    const query = clientSearchQuery.trim().toLowerCase();
+    let clients = DB.getClients();
+    if (query) clients = clients.filter(c => (c.name||'').toLowerCase().includes(query) || (c.phone||'').toLowerCase().includes(query));
+    const tbody = document.getElementById('clients-table-body');
+    tbody.innerHTML = '';
+    if (clients.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-stone-400">Nenhum cliente encontrado.</td></tr>`; return; }
+    clients.forEach(c => {
+        const activePkgs = DB.getPackages().filter(p => String(p.clientId) === String(c.id) && getPackageRemaining(p) > 0).length;
+        tbody.innerHTML += `
+            <tr class="hover:bg-stone-50/60 transition-colors">
+                <td class="p-4 font-medium text-ink">${escapeHtml(c.name)}</td>
+                <td class="p-4 text-stone-600">${escapeHtml(c.phone)}</td>
+                <td class="p-4">${activePkgs > 0 ? `<span class="text-xs px-2.5 py-1 rounded-full bg-sage/15 text-sagedark font-medium">${activePkgs} ativo(s)</span>` : `<span class="text-xs text-stone-400">—</span>`}</td>
+                <td class="p-4 text-right space-x-2">
+                    <button onclick="openClientModal(${c.id})" class="text-sagedark hover:text-ink font-medium">Editar</button>
+                    <button onclick="deleteClient(${c.id})" class="text-red-500 hover:text-red-700 font-medium">Excluir</button>
+                </td>
+            </tr>`;
+    });
+}
+
+// ==================== PACOTES CRUD ====================
+function openPackageModal(id = null) {
+    document.getElementById('package-id').value = '';
+    document.getElementById('package-form').reset();
+    document.getElementById('package-modal-title').innerText = 'Novo Pacote de Sessões';
+
+    const clientSel = document.getElementById('package-client');
+    const clients = DB.getClients();
+    clientSel.innerHTML = clients.length ? clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('') : '<option value="">Cadastre um cliente primeiro</option>';
+
+    fillCategorySelect('package-category');
+    fillPackageServiceOptions();
+    document.getElementById('package-date').value = dateToStr(new Date());
+
+    if (id) {
+        const p = DB.getPackages().find(p => p.id == id);
+        if (p) {
+            document.getElementById('package-id').value = p.id;
+            document.getElementById('package-client').value = p.clientId;
+            document.getElementById('package-category').value = p.category;
+            fillPackageServiceOptions();
+            document.getElementById('package-service').value = p.service;
+            document.getElementById('package-sessions').value = p.totalSessions;
+            document.getElementById('package-value').value = p.totalValue;
+            document.getElementById('package-date').value = p.purchaseDate;
+            document.getElementById('package-paid').checked = !!p.paid;
+            document.getElementById('package-modal-title').innerText = 'Editar Pacote';
+        }
+    }
+    openModalEl('package-modal');
+}
+
+function fillPackageServiceOptions() {
+    const cat = document.getElementById('package-category').value || Object.keys(CATEGORY_CONFIG)[0];
+    document.getElementById('package-category').value = cat;
+    const services = SERVICE_CATALOG[cat] || [];
+    document.getElementById('package-service').innerHTML = services.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+
+function savePackage(e) {
+    e.preventDefault();
+    const id = document.getElementById('package-id').value;
+    const data = {
+        clientId: document.getElementById('package-client').value,
+        category: document.getElementById('package-category').value,
+        service: document.getElementById('package-service').value,
+        totalSessions: parseInt(document.getElementById('package-sessions').value, 10),
+        totalValue: parseFloat(document.getElementById('package-value').value),
+        purchaseDate: document.getElementById('package-date').value,
+        paid: document.getElementById('package-paid').checked
+    };
+    let pkgs = DB.getPackages();
+    if (id) pkgs = pkgs.map(p => p.id == id ? { id: p.id, ...data } : p);
+    else pkgs.push({ id: Date.now(), ...data });
+    DB.savePackages(pkgs);
+    closeModal('package-modal');
+    renderPackages(); renderClients(); updateDashboard();
+}
+
+function deletePackage(id) {
+    if (confirm('Excluir este pacote? Agendamentos já vinculados a ele permanecerão, mas perderão a referência.')) {
+        DB.savePackages(DB.getPackages().filter(p => p.id != id));
+        renderPackages(); renderClients(); updateDashboard();
+    }
+}
+
+function togglePackagePaid(id) {
+    const pkgs = DB.getPackages().map(p => p.id == id ? { ...p, paid: !p.paid } : p);
+    DB.savePackages(pkgs);
+    renderPackages(); updateDashboard();
+}
+
+function renderPackages() {
+    const pkgs = DB.getPackages().slice().sort((a,b) => (b.purchaseDate||'').localeCompare(a.purchaseDate||''));
+    const grid = document.getElementById('packages-grid');
+    if (pkgs.length === 0) { grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-stone-100 p-10 text-center text-stone-400">Nenhum pacote cadastrado ainda.</div>`; return; }
+    grid.innerHTML = pkgs.map(p => {
+        const used = getPackageUsedSessions(p.id);
+        const remaining = getPackageRemaining(p);
+        const pct = Math.min(100, Math.round((used / Math.max(1, p.totalSessions)) * 100));
+        const color = categoryColor(p.category);
+        return `
+        <div class="bg-white rounded-2xl border border-stone-100 shadow-sm p-5 space-y-3">
+            <div class="flex items-start justify-between">
+                <div>
+                    <p class="font-display text-lg font-semibold text-ink">${escapeHtml(getClientName(p.clientId))}</p>
+                    <p class="text-xs text-stone-500">${escapeHtml(p.service)}</p>
+                </div>
+                <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full text-white" style="background:${color}">${escapeHtml(p.category)}</span>
+            </div>
+            <div>
+                <div class="flex justify-between text-xs text-stone-500 mb-1">
+                    <span>${used} de ${p.totalSessions} sessões usadas</span><span>${remaining} restantes</span>
+                </div>
+                <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:${color}"></div></div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+                <span class="font-display text-xl font-bold text-ink">${formatBRL(p.totalValue)}</span>
+                <button onclick="togglePackagePaid(${p.id})" class="text-xs font-medium px-2.5 py-1 rounded-full border flex items-center gap-1 ${p.paid ? 'bg-sage/15 text-sagedark border-sage/30' : 'bg-amber-50 text-amber-700 border-amber-200'}">
+                    <i data-lucide="${p.paid ? 'check-circle-2' : 'circle-dashed'}" class="w-3.5 h-3.5"></i> ${p.paid ? 'Pago' : 'Pendente'}
+                </button>
+            </div>
+            <p class="text-[11px] text-stone-400">Comprado em ${escapeHtml(p.purchaseDate)}</p>
+            <div class="flex justify-end gap-3 pt-1 border-t border-stone-100 mt-2">
+                <button onclick="openPackageModal(${p.id})" class="text-sagedark hover:text-ink text-xs font-medium pt-2">Editar</button>
+                <button onclick="deletePackage(${p.id})" class="text-red-500 hover:text-red-700 text-xs font-medium pt-2">Excluir</button>
+            </div>
+        </div>`;
+    }).join('');
+    lucide.createIcons();
+}
+
+// ==================== AGENDAMENTOS CRUD ====================
+function autoSetDuration() {
+    const service = document.getElementById('appointment-service').value;
+    document.getElementById('appointment-duration').value = DEFAULT_DURATION[service] || 30;
+}
+
+function fillAppointmentServiceOptions() {
+    const cat = document.getElementById('appointment-category').value;
+    const services = SERVICE_CATALOG[cat] || [];
+    document.getElementById('appointment-service').innerHTML = services.map(s => `<option value="${s}">${s}</option>`).join('');
+    autoSetDuration();
+}
+
+function onBillingTypeChange() {
+    const type = document.querySelector('input[name="billing-type"]:checked').value;
+    document.querySelectorAll('.billing-option').forEach(el => el.classList.toggle('active', el.dataset.value === type));
+    document.getElementById('avulsa-value-wrap').classList.toggle('hidden', type !== 'avulsa');
+    document.getElementById('package-select-wrap').classList.toggle('hidden', type !== 'pacote');
+    document.getElementById('appointment-value').required = type === 'avulsa';
+    document.getElementById('appointment-package').required = type === 'pacote';
+    if (type === 'pacote') refreshPackageOptions();
+}
+
+function refreshPackageOptions() {
+    const clientId = document.getElementById('appointment-client').value;
+    const cat = document.getElementById('appointment-category').value;
+    const sel = document.getElementById('appointment-package');
+    const hint = document.getElementById('package-remaining-hint');
+    const pkgs = clientId ? getClientActivePackages(clientId, cat) : [];
+    if (pkgs.length === 0) {
+        sel.innerHTML = '<option value="">Nenhum pacote ativo nesta categoria</option>';
+        hint.innerText = 'Cadastre um pacote na aba "Pacotes" para usar esta opção.';
+        return;
+    }
+    sel.innerHTML = pkgs.map(p => `<option value="${p.id}">${escapeHtml(p.service)} — ${getPackageRemaining(p)} sessões restantes</option>`).join('');
+    updatePackageHint();
+    sel.onchange = updatePackageHint;
+}
+function updatePackageHint() {
+    const pkgId = document.getElementById('appointment-package').value;
+    const pkg = DB.getPackages().find(p => p.id == pkgId);
+    document.getElementById('package-remaining-hint').innerText = pkg ? `Restam ${getPackageRemaining(pkg)} de ${pkg.totalSessions} sessões neste pacote.` : '';
+}
+
+function openAppointmentModal(id = null, prefillDate = null, prefillTime = null) {
+    document.getElementById('appointment-id').value = '';
+    document.getElementById('appointment-form').reset();
+    document.getElementById('appointment-modal-title').innerText = 'Novo Agendamento';
+
+    const clients = DB.getClients();
+    const clientSel = document.getElementById('appointment-client');
+    clientSel.innerHTML = clients.length ? clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('') : '<option value="">Cadastre um cliente primeiro</option>';
+    if (clients.length === 0) alert('Cadastre um cliente antes de criar um agendamento.');
+
+    fillCategorySelect('appointment-category');
+    fillAppointmentServiceOptions();
+    document.querySelectorAll('input[name="billing-type"]')[0].checked = true;
+    onBillingTypeChange();
+
+    if (prefillDate) document.getElementById('appointment-date').value = prefillDate;
+    if (prefillTime) document.getElementById('appointment-time').value = prefillTime;
+
+    if (id) {
+        const a = DB.getAppointments().find(a => a.id == id);
+        if (a) {
+            document.getElementById('appointment-id').value = a.id;
+            document.getElementById('appointment-client').value = a.clientId;
+            document.getElementById('appointment-category').value = a.category;
+            fillAppointmentServiceOptions();
+            document.getElementById('appointment-service').value = a.service;
+            document.getElementById('appointment-date').value = a.date;
+            document.getElementById('appointment-time').value = a.time;
+            document.getElementById('appointment-duration').value = a.duration || 30;
+            document.querySelector(`input[name="billing-type"][value="${a.billingType || 'avulsa'}"]`).checked = true;
+            onBillingTypeChange();
+            if (a.billingType === 'pacote') { refreshPackageOptions(); document.getElementById('appointment-package').value = a.packageId; updatePackageHint(); }
+            document.getElementById('appointment-value').value = a.value || '';
+            document.getElementById('appointment-reserve').value = a.reserveValue || '';
+            document.getElementById('appointment-status').value = a.status;
+            document.getElementById('appointment-paid').checked = !!a.paid;
+            document.getElementById('appointment-modal-title').innerText = 'Editar Agendamento';
+        }
+    }
+    openModalEl('appointment-modal');
+}
+
+function saveAppointment(e) {
+    e.preventDefault();
+    const id = document.getElementById('appointment-id').value;
+    const billingType = document.querySelector('input[name="billing-type"]:checked').value;
+    const data = {
+        clientId: document.getElementById('appointment-client').value,
+        category: document.getElementById('appointment-category').value,
+        service: document.getElementById('appointment-service').value,
+        date: document.getElementById('appointment-date').value,
+        time: document.getElementById('appointment-time').value,
+        duration: parseInt(document.getElementById('appointment-duration').value, 10),
+        billingType,
+        packageId: billingType === 'pacote' ? document.getElementById('appointment-package').value : null,
+        value: billingType === 'avulsa' ? parseFloat(document.getElementById('appointment-value').value || 0) : 0,
+        reserveValue: parseFloat(document.getElementById('appointment-reserve').value || 0),
+        status: document.getElementById('appointment-status').value,
+        paid: document.getElementById('appointment-paid').checked
+    };
+    let apps = DB.getAppointments();
+    if (id) apps = apps.map(a => a.id == id ? { id: a.id, ...data } : a);
+    else apps.push({ id: Date.now(), ...data });
+    DB.saveAppointments(apps);
+    closeModal('appointment-modal');
+    renderAppointments(); updateDashboard(); renderAgenda(); renderPackages();
+}
+
+function deleteAppointment(id) {
+    if (confirm('Deseja excluir este agendamento?')) {
+        DB.saveAppointments(DB.getAppointments().filter(a => a.id != id));
+        renderAppointments(); updateDashboard(); renderAgenda(); renderPackages();
+    }
+}
+
+function toggleAppointmentPaid(id, evt) {
+    if (evt) evt.stopPropagation();
+    const apps = DB.getAppointments().map(a => a.id == id ? { ...a, paid: !a.paid } : a);
+    DB.saveAppointments(apps);
+    renderAppointments(); updateDashboard(); renderAgenda();
+}
+
+function renderAppointments() {
+    const query = appointmentSearchQuery.trim().toLowerCase();
+    let apps = DB.getAppointments().slice().sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+    if (financeCategoryFilter !== 'Todas') apps = apps.filter(a => a.category === financeCategoryFilter);
+    if (query) apps = apps.filter(a => getClientName(a.clientId).toLowerCase().includes(query) || (a.service||'').toLowerCase().includes(query) || (a.status||'').toLowerCase().includes(query));
+
+    const tbody = document.getElementById('appointments-table-body');
+    tbody.innerHTML = '';
+    if (apps.length === 0) { tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-stone-400">Nenhum agendamento encontrado.</td></tr>`; return; }
+
+    apps.forEach(a => {
+        let badgeColor = 'bg-amber-50 text-amber-700 border-amber-200';
+        if (a.status === 'Realizado') badgeColor = 'bg-sage/15 text-sagedark border-sage/30';
+        if (a.status === 'Cancelado') badgeColor = 'bg-red-50 text-red-700 border-red-200';
+        const billingLabel = a.billingType === 'pacote' ? 'Pacote' : 'Avulsa';
+        const valueLabel = a.billingType === 'pacote' ? '<span class="text-stone-400">Incluso</span>' : formatBRL(a.value);
+
+        tbody.innerHTML += `
+            <tr class="hover:bg-stone-50/60 transition-colors">
+                <td class="p-4 font-medium text-ink">${escapeHtml(getClientName(a.clientId))}</td>
+                <td class="p-4 text-stone-600">${escapeHtml(a.service)}</td>
+                <td class="p-4 text-stone-600">${escapeHtml(a.date)} às ${escapeHtml(a.time)}</td>
+                <td class="p-4"><span class="text-xs px-2 py-1 rounded-full font-medium" style="background:${hexToRgba(categoryColor(a.category),0.12)}; color:${categoryColor(a.category)}">${billingLabel}</span></td>
+                <td class="p-4 font-semibold text-ink">${valueLabel}</td>
+                <td class="p-4 text-stone-600">${a.reserveValue ? formatBRL(a.reserveValue) : '—'}</td>
+                <td class="p-4"><button onclick="toggleAppointmentPaid(${a.id}, event)" class="text-xs px-2.5 py-1 rounded-full border font-medium flex items-center gap-1 ${a.paid ? 'bg-sage/15 text-sagedark border-sage/30' : 'bg-amber-50 text-amber-700 border-amber-200'}"><i data-lucide="${a.paid?'check-circle-2':'circle-dashed'}" class="w-3.5 h-3.5"></i>${a.paid ? 'Pago' : 'Pendente'}</button></td>
+                <td class="p-4"><span class="text-xs px-2.5 py-1 rounded-full border font-medium ${badgeColor}">${escapeHtml(a.status)}</span></td>
+                <td class="p-4 text-right space-x-2">
+                    <button onclick="openAppointmentModal(${a.id})" class="text-sagedark hover:text-ink font-medium">Editar</button>
+                    <button onclick="deleteAppointment(${a.id})" class="text-red-500 hover:text-red-700 font-medium">Excluir</button>
+                </td>
+            </tr>`;
+    });
+    lucide.createIcons();
+}
+
+// ==================== AGENDA VISUAL ====================
+function changeAgendaWeek(dir) { const d = new Date(agendaSelectedDate); d.setDate(d.getDate() + dir*7); agendaSelectedDate = d; renderAgenda(); }
+function selectAgendaDay(dateStr) { agendaSelectedDate = new Date(dateStr + 'T00:00:00'); renderAgenda(); }
+function goToToday() {
+    agendaSelectedDate = new Date(); renderAgenda();
+    const scrollBox = document.getElementById('agenda-timeline-scroll');
+    const now = new Date();
+    const minutesFromStart = (now.getHours() - AGENDA_START_HOUR) * 60 + now.getMinutes();
+    if (scrollBox) scrollBox.scrollTop = Math.max(0, (minutesFromStart/60)*AGENDA_ROW_HEIGHT - 100);
+}
+
+function renderAgenda() {
+    let monthLabel = agendaSelectedDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+    monthLabel = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+    document.getElementById('agenda-month-label').innerText = monthLabel;
+
+    const startOfWeek = new Date(agendaSelectedDate);
+    startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay());
+    const todayStr = dateToStr(new Date()), selectedStr = dateToStr(agendaSelectedDate);
+    const WEEKDAY_LABELS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+
+    const strip = document.getElementById('agenda-day-strip');
+    strip.innerHTML = '';
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(startOfWeek); d.setDate(d.getDate() + i);
+        const dStr = dateToStr(d);
+        const isSelected = dStr === selectedStr, isToday = dStr === todayStr;
+        let numCls = 'w-9 h-9 flex items-center justify-center rounded-full mx-auto text-sm font-semibold ';
+        numCls += isSelected ? 'bg-ink text-white' : (isToday ? 'text-sagedark' : 'text-stone-700 hover:bg-stone-100');
+        strip.innerHTML += `<button onclick="selectAgendaDay('${dStr}')" class="flex flex-col items-center gap-1.5 py-1">
+            <span class="text-[11px] text-stone-400 font-medium">${WEEKDAY_LABELS[d.getDay()]}</span>
+            <span class="${numCls}">${d.getDate()}</span></button>`;
+    }
+    renderAgendaTimeline();
+}
+
+function timelineClick(evt) {
+    if (evt.target.closest('.agenda-block')) return;
+    const container = document.getElementById('agenda-timeline');
+    const rect = container.getBoundingClientRect();
+    const y = evt.clientY - rect.top;
+    let minutes = Math.round(y / AGENDA_ROW_HEIGHT * 60 / 15) * 15;
+    minutes = Math.max(0, minutes);
+    const totalHour = AGENDA_START_HOUR + Math.floor(minutes / 60);
+    const min = minutes % 60;
+    const timeStr = `${String(totalHour).padStart(2,'0')}:${String(min).padStart(2,'0')}`;
+    openAppointmentModal(null, agendaSelectedDateStr(), timeStr);
+}
+
+function renderAgendaTimeline() {
+    const timeline = document.getElementById('agenda-timeline');
+    const totalHeight = (AGENDA_END_HOUR - AGENDA_START_HOUR) * AGENDA_ROW_HEIGHT;
+    timeline.style.height = totalHeight + 'px';
+    timeline.onclick = timelineClick;
+    timeline.innerHTML = '';
+
+    for (let h = AGENDA_START_HOUR; h <= AGENDA_END_HOUR; h++) {
+        const top = (h - AGENDA_START_HOUR) * AGENDA_ROW_HEIGHT;
+        timeline.innerHTML += `<div class="absolute left-0 right-0 border-t border-stone-100" style="top:${top}px;"></div>
+            <div class="absolute -left-14 text-xs text-stone-400 font-medium" style="top:${top-8}px; width:48px; text-align:right;">${String(h).padStart(2,'0')}:00</div>`;
+    }
+
+    const now = new Date(), selectedStr = dateToStr(agendaSelectedDate);
+    if (selectedStr === dateToStr(now)) {
+        const nowMinutes = (now.getHours() - AGENDA_START_HOUR)*60 + now.getMinutes();
+        if (nowMinutes >= 0 && nowMinutes <= totalHeight) {
+            timeline.innerHTML += `<div class="absolute left-0 right-0 border-t-2 border-red-500 z-10 pointer-events-none" style="top:${nowMinutes}px;">
+                <span class="absolute -left-14 -top-2.5 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded" style="width:48px; text-align:center;">${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</span></div>`;
+        }
+    }
+
+    let apps = DB.getAppointments().filter(a => a.date === selectedStr).sort((a,b) => a.time.localeCompare(b.time));
+    if (agendaCategoryFilter !== 'Todas') apps = apps.filter(a => a.category === agendaCategoryFilter);
+
+    if (apps.length === 0) timeline.innerHTML += `<div class="absolute left-2 top-2 text-sm text-stone-400 pointer-events-none">Nenhum agendamento — toque em um horário livre para agendar.</div>`;
+
+    apps.forEach(a => {
+        const [h,m] = a.time.split(':').map(Number);
+        const startMin = (h - AGENDA_START_HOUR)*60 + m;
+        const duration = a.duration || 30;
+        let top = Math.max(0, startMin), height = Math.max(30, duration);
+        if (top > totalHeight) return;
+        if (top + height > totalHeight) height = totalHeight - top;
+
+        const isCancelled = a.status === 'Cancelado';
+        const color = isCancelled ? '#A8A29E' : categoryColor(a.category);
+        const endTime = addMinutesToTime(a.time, duration);
+
+        timeline.innerHTML += `
+            <div class="agenda-block absolute left-0 right-0 rounded-r-lg overflow-hidden hover:brightness-95 transition-all cursor-pointer" style="top:${top}px; height:${height}px; background:${hexToRgba(color,0.12)}; border-left:4px solid ${color};" onclick="openAppointmentModal(${a.id})">
+                <div class="flex items-center justify-between px-3 py-1.5 h-full">
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-stone-500 font-medium">${a.time} - ${endTime}</p>
+                        <p class="text-sm font-semibold truncate ${isCancelled ? 'line-through text-stone-400' : ''}" style="color:${isCancelled?'':color}">${escapeHtml(a.service)} — ${escapeHtml(getClientName(a.clientId))}</p>
+                    </div>
+                    <button onclick="toggleAppointmentPaid(${a.id}, event)" class="shrink-0 ml-2 p-1.5 rounded-full ${a.paid ? 'bg-sage/20 text-sagedark' : 'bg-amber-100 text-amber-700'}" title="${a.paid ? 'Pago' : 'Pendente'}">
+                        <i data-lucide="${a.paid ? 'check-circle-2' : 'circle-dashed'}" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>`;
+    });
+    lucide.createIcons();
+}
+
+// ==================== DASHBOARD ====================
+function computeRevenue(startStr, endStr) {
+    let total = 0;
+    DB.getAppointments().forEach(a => {
+        if (a.billingType === 'avulsa' && a.paid && a.status !== 'Cancelado' && a.date >= startStr && a.date <= endStr) total += Number(a.value || 0);
+    });
+    DB.getPackages().forEach(p => {
+        if (p.paid && p.purchaseDate >= startStr && p.purchaseDate <= endStr) total += Number(p.totalValue || 0);
+    });
+    return total;
+}
+
+function updateDashboard() {
+    const today = new Date(), todayStr = dateToStr(today);
+    const monthStr = todayStr.substring(0,7), yearStr = todayStr.substring(0,4);
+    const weekStart = startOfWeekStr(today), weekEnd = endOfWeekStr(today);
+
+    document.getElementById('kpi-day').innerText = formatBRL(computeRevenue(todayStr, todayStr));
+    document.getElementById('kpi-week').innerText = formatBRL(computeRevenue(weekStart, weekEnd));
+    document.getElementById('kpi-month').innerText = formatBRL(computeRevenue(monthStr+'-01', monthStr+'-31'));
+    document.getElementById('kpi-year').innerText = formatBRL(computeRevenue(yearStr+'-01-01', yearStr+'-12-31'));
+
+    const monthLabels = [], monthTotals = [];
+    for (let i = 2; i >= 0; i--) {
+        const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i);
+        const ym = d.toISOString().substring(0,7);
+        monthTotals.push(computeRevenue(ym+'-01', ym+'-31'));
+        let label = d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '');
+        monthLabels.push(label.charAt(0).toUpperCase() + label.slice(1));
+    }
+
+    const categoryCounts = {};
+    Object.keys(CATEGORY_CONFIG).forEach(c => categoryCounts[c] = 0);
+    DB.getAppointments().forEach(a => { if (categoryCounts[a.category] !== undefined) categoryCounts[a.category]++; });
+
+    if (revenueChartInstance && servicesChartInstance) {
+        revenueChartInstance.data.labels = monthLabels;
+        revenueChartInstance.data.datasets[0].data = monthTotals;
+        revenueChartInstance.update();
+        servicesChartInstance.data.datasets[0].data = Object.keys(CATEGORY_CONFIG).map(c => categoryCounts[c]);
+        servicesChartInstance.update();
+    }
+}
+
+let revenueChartInstance = null, servicesChartInstance = null;
+function initCharts() {
+    const ctxRev = document.getElementById('revenueChart').getContext('2d');
+    revenueChartInstance = new Chart(ctxRev, {
+        type: 'line',
+        data: { labels: ['','',''], datasets: [{ label: 'Faturamento (R$)', data: [0,0,0], borderColor: '#7C8A73', backgroundColor: 'rgba(174,184,163,0.12)', fill: true, tension: 0.4, borderWidth: 3, pointBackgroundColor: '#7C8A73' }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => formatBRL(ctx.parsed.y) } } }, scales: { y: { ticks: { callback: (v) => formatBRL(v) } } } }
+    });
+    const ctxServ = document.getElementById('servicesChart').getContext('2d');
+    servicesChartInstance = new Chart(ctxServ, {
+        type: 'doughnut',
+        data: { labels: Object.keys(CATEGORY_CONFIG), datasets: [{ data: [0,0,0,0], backgroundColor: Object.values(CATEGORY_CONFIG).map(c => c.color) }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+}
+</script>
+</body>
+</html>
